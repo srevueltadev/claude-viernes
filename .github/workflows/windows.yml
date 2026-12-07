@@ -27,13 +27,13 @@ jobs:
           --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -p:EnableCompressionInSingleFile=true -o dist
 
-      - name: Test
-        run: ./windows/tests/test.ps1 -Exe dist/ClaudeViernes.exe -Out shots
-
       - uses: actions/upload-artifact@v4
         with:
           name: ClaudeViernes-windows
           path: dist/ClaudeViernes.exe
+
+      - name: Test
+        run: ./windows/tests/test.ps1 -Exe dist/ClaudeViernes.exe -Out shots
 
       - uses: actions/upload-artifact@v4
         if: always()

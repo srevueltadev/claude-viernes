@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Claude Viernes for Windows. Builds on Windows, or on a Mac/Linux thanks to EnableWindowsTargeting:
+       dotnet publish -c Release -r win-x64 (see .github/workflows/windows.yml for the full command). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- Pinned so every SDK compiles it the same way (C# 14 changed how array.Reverse() binds) -->
+    <LangVersion>13</LangVersion>
+    <AssemblyName>ClaudeViernes</AssemblyName>
+    <RootNamespace>ClaudeViernes</RootNamespace>
+    <StartupObject>ClaudeViernes.Program</StartupObject>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>Claude Viernes</Product>
+    <AssemblyTitle>Claude Viernes</AssemblyTitle>
+    <Version>0.3.0</Version>
+    <InformationalVersion>0.3.0-beta</InformationalVersion>
+    <!-- Not invariant: speech voices and recognizers are picked by language. Formatting stays invariant (Program.Main). -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- WPF takes its per-monitor DPI setting from app.manifest; this warning is for WinForms-only apps -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Windows' own speech (SAPI): the voice, and the assistant's listening -->
+    <PackageReference Include="System.Speech" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\sprites\*.png" LogicalName="sprites/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\sprites\sprites.json" LogicalName="sprites/sprites.json" />
+  </ItemGroup>
+
+</Project>

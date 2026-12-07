@@ -1,0 +1,76 @@
+{
+  "cols" : 15,
+  "fps" : 15,
+  "frameH" : 90,
+  "frameW" : 240,
+  "scenes" : {
+    "coffee" : {
+      "frames" : 68,
+      "loopFrom" : 0
+    },
+    "done-commit" : {
+      "frames" : 90,
+      "loopFrom" : 45
+    },
+    "done-normal" : {
+      "frames" : 90,
+      "loopFrom" : 45
+    },
+    "done-push" : {
+      "frames" : 90,
+      "loopFrom" : 45
+    },
+    "done-tests" : {
+      "frames" : 90,
+      "loopFrom" : 45
+    },
+    "idle" : {
+      "frames" : 219,
+      "loopFrom" : 0
+    },
+    "oops" : {
+      "frames" : 45,
+      "loopFrom" : 0
+    },
+    "sleep" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    },
+    "waiting" : {
+      "frames" : 54,
+      "loopFrom" : 0
+    },
+    "work-agent" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    },
+    "work-build" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    },
+    "work-command" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    },
+    "work-read" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    },
+    "work-search" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    },
+    "work-think" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    },
+    "work-web" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    },
+    "work-write" : {
+      "frames" : 90,
+      "loopFrom" : 0
+    }
+  }
+}

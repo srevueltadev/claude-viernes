@@ -1,0 +1,16 @@
+# Build output (recreate with ./build.sh)
+build/
+
+# Reference screen recordings (kept locally, not part of the project)
+*.mov
+
+.DS_Store
+
+# Windows build output
+windows/ClaudeViernes/bin/
+windows/ClaudeViernes/obj/
+dist/
+shots/
+
+# Promo videos and images (not part of the app)
+promo/

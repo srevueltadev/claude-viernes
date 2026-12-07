@@ -1,0 +1,27 @@
+# Claude Viernes
+
+> Claude Viernes is a free, open-source companion app for Claude Code on macOS and Windows. A little animated mascot shows what Claude Code is doing right now, every slash command is one click away, and your 5-hour and weekly plan usage is always in view. It lives on the MacBook Touch Bar, at the top of the screen on every other Mac (around the notch if there is one), or just above the Windows taskbar.
+
+Claude Viernes is an independent project by Santiago Revuelta, built on Touchbar Claude by Janelle Tan. It is not made by or affiliated with Anthropic. MIT License.
+
+## What it does
+
+- Live status of Claude Code sessions (working, needs you, done), with an animation for each activity
+- Yes / No buttons when Claude asks for permission
+- Commands page: every slash command (built-ins, your own, the project's, plugins); one click types it into Claude
+- Stats page: 5-hour and weekly plan usage, context used, today's tokens, prompts and sessions
+- Shows up when Claude Code or the Claude desktop app starts, and goes away when they close
+- Checks GitHub for updates once a day and asks before updating
+
+## Platforms
+
+- macOS 12 or later: Touch Bar, top of the screen, or around the notch. Install: `git clone https://github.com/srevueltadev/claude-viernes.git && cd claude-viernes && ./install.sh --login`
+- Windows 10 and 11, 64-bit (beta): a pill above the taskbar that can be dragged anywhere. Install: download ClaudeViernes.exe and open it.
+
+## Links
+
+- [Website](https://srevueltadev.github.io/claude-viernes/)
+- [Source code on GitHub](https://github.com/srevueltadev/claude-viernes)
+- [README](https://github.com/srevueltadev/claude-viernes/blob/main/README.md)
+- [Windows download (ClaudeViernes.exe)](https://github.com/srevueltadev/claude-viernes/releases/download/windows-v0.3.0-beta/ClaudeViernes.exe)
+- [Releases](https://github.com/srevueltadev/claude-viernes/releases)

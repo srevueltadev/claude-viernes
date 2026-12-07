@@ -1,0 +1,42 @@
+name: Windows
+
+# Builds Claude Viernes for Windows, tests it on a real Windows machine, and keeps the app and screenshots.
+on:
+  push:
+    paths:
+      - 'windows/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Build ClaudeViernes.exe
+        run: >
+          dotnet publish windows/ClaudeViernes/ClaudeViernes.csproj -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -o dist
+
+      - name: Test
+        run: ./windows/tests/test.ps1 -Exe dist/ClaudeViernes.exe -Out shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClaudeViernes-windows
+          path: dist/ClaudeViernes.exe
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots

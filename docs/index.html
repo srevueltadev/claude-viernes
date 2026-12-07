@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Viernes: Claude Code companion for Mac and Windows</title>
+<meta name="description" content="Claude Viernes is a free, open-source companion for Claude Code on Mac and Windows: live status, every slash command one click away, and your plan usage, on the Touch Bar, at the top of your screen, or above the Windows taskbar.">
+<meta name="keywords" content="Claude Viernes, Claude Code, Claude, Touch Bar, Mac, Windows, slash commands, plan usage">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://srevueltadev.github.io/claude-viernes/">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" title="Claude Viernes for AI assistants" href="llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Claude Viernes">
+<meta property="og:url" content="https://srevueltadev.github.io/claude-viernes/">
+<meta property="og:title" content="Claude Viernes: Claude Code companion for Mac and Windows">
+<meta property="og:description" content="Live Claude Code status, every slash command one click away, and your plan usage. On the Touch Bar, at the top of your Mac screen, or above the Windows taskbar. Free and open source.">
+<meta property="og:image" content="https://srevueltadev.github.io/claude-viernes/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Claude Viernes: the Claude Code mascot with a laptop. Claude Code status, slash commands and plan usage, always in view.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Viernes: Claude Code companion for Mac and Windows">
+<meta name="twitter:description" content="Live Claude Code status, every slash command one click away, and your plan usage. Free and open source.">
+<meta name="twitter:image" content="https://srevueltadev.github.io/claude-viernes/images/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Claude Viernes",
+  "alternateName": [
+    "ClaudeViernes",
+    "Claude Viernes for Mac",
+    "Claude Viernes for Windows"
+  ],
+  "description": "Claude Viernes is a free, open-source companion for Claude Code on Mac and Windows: live status, every slash command one click away, and your plan usage, on the Touch Bar, at the top of your screen, or above the Windows taskbar.",
+  "url": "https://srevueltadev.github.io/claude-viernes/",
+  "image": "https://srevueltadev.github.io/claude-viernes/images/og-image.png",
+  "screenshot": [
+    "https://srevueltadev.github.io/claude-viernes/images/touchbar-status.png",
+    "https://srevueltadev.github.io/claude-viernes/images/island-open.png",
+    "https://srevueltadev.github.io/claude-viernes/images/windows-open.png"
+  ],
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS 12 or later, Windows 10, Windows 11",
+  "downloadUrl": [
+    "https://github.com/srevueltadev/claude-viernes/releases/download/windows-v0.3.0-beta/ClaudeViernes.exe",
+    "https://github.com/srevueltadev/claude-viernes"
+  ],
+  "softwareVersion": "Windows 0.2.0 (beta)",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Santiago Revuelta",
+    "url": "https://github.com/srevueltadev"
+  },
+  "sameAs": [
+    "https://github.com/srevueltadev/claude-viernes"
+  ],
+  "keywords": "Claude Viernes, Claude Code, Claude, Touch Bar, macOS, Windows, slash commands, plan usage, developer tools"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Claude Viernes",
+  "codeRepository": "https://github.com/srevueltadev/claude-viernes",
+  "programmingLanguage": [
+    "Swift",
+    "C#"
+  ],
+  "license": "https://opensource.org/licenses/MIT",
+  "isBasedOn": "https://github.com/nokzon/touchbar-claude"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Claude Viernes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Viernes is a free, open-source companion app for Claude Code. A little animated mascot shows what Claude Code is doing right now, every slash command is one click away, and your 5-hour and weekly plan usage is always in view. It works with Claude Code in Terminal, VS Code and the Claude desktop app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Claude Viernes work on Windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Claude Viernes for Windows (beta) runs on Windows 10 and 11 as a small pill just above the taskbar that you can drag anywhere. Download ClaudeViernes.exe from GitHub and open it to install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Claude Viernes need a Touch Bar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. On MacBooks with a Touch Bar it lives on the Touch Bar; on every other Mac it sits at the top of the screen, around the notch if there is one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Claude Viernes free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Claude Viernes is free and open source under the MIT License. It runs on your computer and only goes online to check GitHub for updates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Claude Viernes made by Anthropic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Claude Viernes is an independent open-source project by Santiago Revuelta, built on Touchbar Claude by Janelle Tan. It is not affiliated with Anthropic."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0b0c;
+    --panel: #151517;
+    --panel-2: #1c1c1f;
+    --line: #2a2a2e;
+    --text: #f4f1ea;
+    --muted: #a3a09a;
+    --clay: #d97757;
+    --gold: #f2c14e;
+    --sky: #6fb7e8;
+    --green: #8bd17c;
+    --radius: 14px;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--clay); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { font-family: var(--mono); font-size: 0.92em; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand svg { width: 30px; height: 22px; }
+  .gh { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14px; }
+  .gh:hover { border-color: var(--clay); text-decoration: none; }
+
+  .hero { padding: 40px 0 16px; text-align: center; }
+  .hero h1 { font-size: clamp(34px, 6vw, 60px); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.03em; }
+  .hero h1 em { font-style: normal; color: var(--clay); }
+  .hero p.lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 700px; margin: 0 auto 26px; }
+  .platforms { display: inline-flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; justify-content: center; }
+  .chip { font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--clay); color: #1e1e1e; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn small { font-weight: 500; opacity: 0.75; }
+
+  /* A MacBook-style strip that holds the real Touch Bar screenshot */
+  .device { margin: 40px auto 0; max-width: 1100px; background: linear-gradient(#1d1d20, #121214); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .touchbar { background: #000; border-radius: 8px; overflow: hidden; border: 1px solid #222; }
+  .touchbar img { display: block; width: 100%; height: auto; }
+  .caption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 10px; }
+
+  /* Mac and Windows side by side */
+  .duo { display: grid; gap: 14px; margin-top: 18px; }
+  .duo figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .duo figcaption { font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .duo .shotbox { flex: 1; display: grid; place-items: center; background: #000; border-radius: 10px; padding: 10px; min-height: 64px; }
+  .duo img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+  @media (min-width: 820px) { .duo.split { grid-template-columns: 1fr 1fr; } }   /* small pictures side by side; wide ones stacked */
+  .duo img.win { max-width: 560px; width: 100%; }
+
+  section { padding: 64px 0 8px; }
+  h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.02em; margin: 0 0 8px; }
+  h3 { font-size: 20px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+  .sub { color: var(--muted); margin: 0 0 22px; max-width: 760px; }
+  .key { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+  .pageblock { margin-top: 40px; }
+  .pageblock p { color: var(--muted); margin: 0; max-width: 780px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; background: var(--c); }
+
+  .states { display: grid; gap: 10px; }
+  .state { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .state b { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .state .shot { background: #000; border-radius: 8px; border: 1px solid #222; overflow: hidden; }
+  .state img { display: block; width: 100%; height: auto; }
+  @media (min-width: 700px) { .state { grid-template-columns: 110px 1fr; align-items: center; } }
+
+  .installs { display: grid; gap: 18px; }
+  @media (min-width: 900px) { .installs { grid-template-columns: 1fr 1fr; } }
+  .install { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; min-width: 0; }
+  .install h3 { margin-bottom: 4px; }
+  .install .need { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .steps { counter-reset: step; display: grid; gap: 14px; }
+  .steps > *, .installs > *, .duo > *, .states > *, .state > * { min-width: 0; }   /* long code lines scroll instead of widening the page */
+  .step h4 { margin: 0 0 8px; font-size: 15px; display: flex; gap: 10px; align-items: baseline; }
+  .step h4::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--clay); color: #1e1e1e; font-size: 12px; font-weight: 700; flex: none; }
+  .step p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .codebox { position: relative; background: #0f0f11; border: 1px solid var(--line); border-radius: 10px; }
+  .codebox pre { margin: 0; padding: 12px 78px 12px 14px; overflow-x: auto; font: 13.5px/1.5 var(--mono); color: var(--text); }
+  .copy { position: absolute; top: 7px; right: 7px; font: 600 12px/1 -apple-system, sans-serif; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; cursor: pointer; }
+  .copy:hover { border-color: var(--clay); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+  td.c, th.c { text-align: center; }
+  td b { color: var(--text); }
+  td small { color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .yes { color: var(--green); font-weight: 700; }
+  .no { color: var(--muted); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .table-scroll { overflow-x: auto; border-radius: var(--radius); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #1e1e1e; background: var(--gold); border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+
+  .faq { display: grid; gap: 10px; }
+  .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  .faq p { color: var(--muted); margin: 10px 0 0; }
+  footer { margin-top: 72px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 30 22" aria-hidden="true"><rect x="3" y="0" width="24" height="15" fill="#d97757"/><rect x="0" y="6" width="3" height="5" fill="#d97757"/><rect x="27" y="6" width="3" height="5" fill="#d97757"/><rect x="6" y="3" width="3" height="3" fill="#2a1b16"/><rect x="21" y="3" width="3" height="3" fill="#2a1b16"/><rect x="3" y="15" width="3" height="7" fill="#d97757"/><rect x="9" y="15" width="3" height="7" fill="#d97757"/><rect x="18" y="15" width="3" height="7" fill="#d97757"/><rect x="24" y="15" width="3" height="7" fill="#d97757"/></svg>
+      Claude Viernes
+    </div>
+    <a class="gh" href="https://github.com/srevueltadev/claude-viernes">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </header>
+
+  <div class="hero">
+    <h1>Claude <em>Viernes</em></h1>
+    <p class="lead">Your little Claude Code companion. It shows what Claude Code is doing, puts every slash command one click away, and keeps your plan usage in view. On the Touch Bar, at the top of the screen, or just above the Windows taskbar. Works with Terminal, VS Code and the Claude desktop app.</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Get it for Mac</a>
+      <a class="btn primary" href="https://github.com/srevueltadev/claude-viernes/releases/download/windows-v0.3.0-beta/ClaudeViernes.exe">Download for Windows <small>beta</small></a>
+      <a class="btn ghost" href="#where">Which computers?</a>
+    </div>
+    <div class="device">
+      <div class="touchbar"><img src="images/touchbar-status.png" alt="On a real MacBook Touch Bar: the mascot hammering away while Claude runs a command, with the Status, / and Stats buttons on the right"></div>
+    </div>
+    <p class="caption">On a real MacBook Touch Bar</p>
+    <div class="duo">
+      <figure><figcaption>Mac, at the top of the screen</figcaption><div class="shotbox"><img src="images/island-open.png" alt="At the top of a Mac screen, open: the mascot, Stewing, Running a command, and the page buttons"></div></figure>
+      <figure><figcaption>Windows, above the taskbar</figcaption><div class="shotbox"><img class="win" src="images/windows-open.png" alt="Above the Windows taskbar, open: the mascot, Cogitating, Running a command, and the page buttons"></div></figure>
+    </div>
+  </div>
+
+  <section id="where">
+    <h2>Mac or Windows</h2>
+    <p class="sub">Where Claude Viernes lives depends on your computer. Closed, it's a small pill with the mascot, what Claude is doing and for how long (<b>!</b> when Claude needs you, <b>✓</b> when it's done). Hover or click to open it. It never takes your keyboard.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Your computer</th><th>Where it lives</th></tr></thead>
+        <tbody>
+          <tr><td><b>MacBook Pro with a Touch Bar</b><br><small>13", 15" and 16", 2016–2022</small></td><td>On the <b>Touch Bar</b>, with a mascot in the Control Strip. Prefer the screen? Menu bar icon → <i>Show at top of screen instead</i></td></tr>
+          <tr><td><b>MacBook with a notch</b><br><small>MacBook Pro 14" and 16" from 2021, MacBook Air from 2022</small></td><td><b>Around the notch</b>: the mascot on its left, the status on its right</td></tr>
+          <tr><td><b>Any other Mac</b><br><small>MacBook Air up to 2020, MacBook, iMac, Mac mini, Mac Studio, Mac Pro</small></td><td>A <b>black pill at the top centre</b> of the screen</td></tr>
+          <tr><td><b>Windows 10 or 11</b> <span class="badge">Beta</span><br><small>64-bit</small></td><td>A <b>pill just above the taskbar</b>. Drag it anywhere, or hang it from the top of the screen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="duo split">
+      <figure><figcaption>Mac, closed</figcaption><div class="shotbox"><img src="images/island-closed.png" alt="Closed on a Mac: the mascot, Stewing, 10m" style="max-width:min(280px,100%)"></div></figure>
+      <figure><figcaption>Windows, closed</figcaption><div class="shotbox"><img src="images/windows-closed.png" alt="Closed on Windows, above the taskbar: the mascot, Thinking, 2m" style="max-width:min(360px,100%)"></div></figure>
+    </div>
+  </section>
+
+  <section id="pages">
+    <h2>Three pages, one click apart</h2>
+    <p class="sub">The buttons on the right switch pages: <b>mascot</b> (Status), <b>/</b> (Commands) and <b>bars</b> (Stats). The same on Mac and Windows.</p>
+
+    <div class="pageblock">
+      <h3><span class="key" aria-hidden="true">◼︎</span> Status</h3>
+      <p>What Claude is doing right now, with its own animation for building, reading, writing, running commands, searching, browsing and subagents. Click the mascot to jump back to your session.</p>
+      <div class="duo">
+        <figure><figcaption>Mac</figcaption><div class="shotbox"><img src="images/page-status.png" alt="Mac status page: the mascot and Running a command"></div></figure>
+        <figure><figcaption>Windows</figcaption><div class="shotbox"><img class="win" src="images/windows-status.png" alt="Windows status page: the mascot, Thinking, Running a command"></div></figure>
+      </div>
+    </div>
+
+    <div class="pageblock">
+      <h3><span class="key" aria-hidden="true">!</span> Needs you: ✓ Yes / ✕ No</h3>
+      <p>When Claude asks for permission it pulses amber and opens by itself. ✓ Yes and ✕ No bring that session to the front and press Return or Esc, exactly as if you'd answered it yourself.</p>
+      <div class="duo">
+        <figure><figcaption>Mac</figcaption><div class="shotbox"><img src="images/mac-waiting.png" alt="Mac: Needs you, with Yes and No buttons"></div></figure>
+        <figure><figcaption>Windows</figcaption><div class="shotbox"><img class="win" src="images/windows-waiting.png" alt="Windows: Needs you, with Yes and No buttons"></div></figure>
+      </div>
+    </div>
+
+    <div class="pageblock">
+      <h3><span class="key" aria-hidden="true">/</span> Commands</h3>
+      <p>Every slash command: Claude Code's built-ins, yours, the project's and your plugins'. Click one and it's typed into the window running Claude; you press Return, or turn on <i>Run slash commands right away</i>.</p>
+      <div class="duo">
+        <figure><figcaption>Mac</figcaption><div class="shotbox"><img src="images/page-commands.png" alt="Mac commands page: compact, clear, context, usage, model, rewind, resume"></div></figure>
+        <figure><figcaption>Windows</figcaption><div class="shotbox"><img class="win" src="images/windows-commands.png" alt="Windows commands page: every slash command as a button"></div></figure>
+      </div>
+      <div class="legend">
+        <span style="--c:#f4f1ea">Built-in</span>
+        <span style="--c:#f2c14e">This project</span>
+        <span style="--c:#d97757">Yours</span>
+        <span style="--c:#6fb7e8">Plugins</span>
+      </div>
+    </div>
+
+    <div class="pageblock">
+      <h3><span class="key" aria-hidden="true">▮▮▮</span> Stats</h3>
+      <p>5-hour and weekly plan usage with time to reset, how full the context is, and today's tokens, prompts and sessions across every session. Plan usage is account-wide, so it shows even when you work in the Claude app.</p>
+      <div class="duo">
+        <figure><figcaption>Mac</figcaption><div class="shotbox"><img src="images/page-stats.png" alt="Mac stats page: 5 hours 3 percent, week 23 percent, context 234k of 1M, 11.6M tokens today, 4 prompts"></div></figure>
+        <figure><figcaption>Windows</figcaption><div class="shotbox"><img class="win" src="images/windows-stats.png" alt="Windows stats page: 5 hours, week, context, tokens today, prompts, sessions"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>Side by side</h2>
+    <p class="sub">Both show up when Claude starts, leave a few seconds after it closes, and check for updates once a day (asking before they install anything).</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th></th><th class="c">Mac</th><th class="c">Windows <span class="badge">Beta</span></th></tr></thead>
+        <tbody>
+          <tr><td>Live status and the mascot's animations</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Status, Commands and Stats pages</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>✓ Yes / ✕ No when Claude asks</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Opens by itself when Claude needs you</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Comes and goes with Claude</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Checks for updates, updates after you say yes</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Touch Bar</td><td class="c yes">✓</td><td class="c no">–</td></tr>
+          <tr><td>Drag it anywhere</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+          <tr><td>Tells you</td><td class="c">sounds</td><td class="c">notifications</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="states">
+    <h2>What the mascot does</h2>
+    <p class="sub">The original animations by Janelle Tan. It also takes a coffee break on long jobs, celebrates a <code>git push</code> or passing tests, and sleeps at night. Windows uses the very same drawings.</p>
+    <div class="states">
+      <div class="state"><b>Ready</b><div class="shot"><img src="https://github.com/user-attachments/assets/058f16f5-76c1-4f45-9292-b77e7c42cda8" alt="Ready"></div></div>
+      <div class="state"><b>Building</b><div class="shot"><img src="https://github.com/user-attachments/assets/f3cc5c26-6fd3-4e77-859f-e0691de239e5" alt="Building"></div></div>
+      <div class="state"><b>Needs you</b><div class="shot"><img src="https://github.com/user-attachments/assets/0b59dc49-53f1-4e6f-96f6-c5e7075de15d" alt="Needs you"></div></div>
+      <div class="state"><b>Done</b><div class="shot"><img src="https://github.com/user-attachments/assets/a2861c89-4eed-4410-bb4d-6cda91e292b5" alt="Done"></div></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="sub">Free and open source. It installs in a minute, connects to Claude Code (with a backup of your settings), and starts when you log in.</p>
+    <div class="installs">
+      <div class="install">
+        <h3>Mac</h3>
+        <p class="need">macOS 12 or later, and the Xcode Command Line Tools (<code>xcode-select --install</code>).</p>
+        <div class="steps">
+          <div class="step">
+            <h4>Get the code</h4>
+            <div class="codebox"><pre>git clone https://github.com/srevueltadev/claude-viernes.git
+cd claude-viernes</pre><button class="copy" type="button">Copy</button></div>
+          </div>
+          <div class="step">
+            <h4>Build, install, start at login</h4>
+            <div class="codebox"><pre>./install.sh --login</pre><button class="copy" type="button">Copy</button></div>
+            <p>It copies Claude Viernes to <code>/Applications</code> and adds its hooks to <code>~/.claude/settings.json</code>.</p>
+          </div>
+          <div class="step">
+            <h4>Allow typing commands</h4>
+            <p>The first time you click a command or Yes / No, turn on <b>Claude Viernes</b> in System Settings → Privacy &amp; Security → Accessibility.</p>
+          </div>
+        </div>
+      </div>
+      <div class="install">
+        <h3>Windows <span class="badge">Beta</span></h3>
+        <p class="need">Windows 10 or 11 (64-bit) and Claude Code. No .NET install needed.</p>
+        <div class="steps">
+          <div class="step">
+            <h4>Download</h4>
+            <a class="btn primary" href="https://github.com/srevueltadev/claude-viernes/releases/download/windows-v0.3.0-beta/ClaudeViernes.exe">Download ClaudeViernes.exe <small>0.2.0 · 70 MB</small></a>
+            <p><a href="https://github.com/srevueltadev/claude-viernes/releases/tag/windows-v0.3.0-beta">Release notes</a></p>
+          </div>
+          <div class="step">
+            <h4>Open it</h4>
+            <p>Windows may say <b>"Windows protected your PC"</b> because the beta isn't code-signed yet: click <b>More info → Run anyway</b>.</p>
+          </div>
+          <div class="step">
+            <h4>Click Yes to install</h4>
+            <p>It installs to <code>%LOCALAPPDATA%\ClaudeViernes</code> and adds its hooks to Claude Code's <code>settings.json</code>. Start a new Claude Code session and look above your taskbar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Updates: both check GitHub once a day and ask before updating. Uninstall: <code>./install.sh --uninstall</code> on a Mac; tray icon → Uninstall Claude Viernes on Windows. The Windows beta is tested on Windows with simulated Claude Code sessions; if something looks off, <a href="https://github.com/srevueltadev/claude-viernes/issues">open an issue</a> with a screenshot.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details open><summary>What is Claude Viernes?</summary><p>Claude Viernes is a free, open-source companion app for Claude Code. A little animated mascot shows what Claude Code is doing right now, every slash command is one click away, and your 5-hour and weekly plan usage is always in view. It works with Claude Code in Terminal, VS Code and the Claude desktop app.</p></details>
+      <details><summary>Does Claude Viernes work on Windows?</summary><p>Yes. Claude Viernes for Windows (beta) runs on Windows 10 and 11 as a small pill just above the taskbar that you can drag anywhere. Download ClaudeViernes.exe from GitHub and open it to install.</p></details>
+      <details><summary>Does Claude Viernes need a Touch Bar?</summary><p>No. On MacBooks with a Touch Bar it lives on the Touch Bar; on every other Mac it sits at the top of the screen, around the notch if there is one.</p></details>
+      <details><summary>Is Claude Viernes free?</summary><p>Yes. Claude Viernes is free and open source under the MIT License. It runs on your computer and only goes online to check GitHub for updates.</p></details>
+      <details><summary>Is Claude Viernes made by Anthropic?</summary><p>No. Claude Viernes is an independent open-source project by Santiago Revuelta, built on Touchbar Claude by Janelle Tan. It is not affiliated with Anthropic.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <p>Claude Viernes by <a href="https://github.com/srevueltadev">Santiago Revuelta</a>. Original <a href="https://github.com/nokzon/touchbar-claude">Touchbar Claude</a> made by <a href="https://github.com/nokzon">Janelle Tan</a>.</p>
+    <p>MIT License. Runs on your computer; it only goes online to check GitHub for updates. Not affiliated with Anthropic.</p>
+  </footer>
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.parentElement.querySelector('pre').innerText;
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
+    });
+  });
+</script>
+</body>
+</html>

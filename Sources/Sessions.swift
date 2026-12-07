@@ -102,14 +102,10 @@ final class SessionsPage: NSView, NSScrubberDataSource, NSScrubberFlowLayoutDele
 
     private func rebuild() {
         if let c = confirming, !chips.contains(where: { $0.id == c }) { confirming = nil }
-        // Each session that asks gets its own Yes / No, so several can be answered from here;
-        // and every session a × to close it, which asks right there first.
+        // Each session that asks gets its own Yes / No, so several can be answered from here.
         rows = chips.flatMap { c -> [SessionRow] in
-            if c.id == confirming {
-                return [.confirmText(c), .confirm(sessionId: c.id, close: true), .confirm(sessionId: c.id, close: false)]
-            }
-            return (c.state == .waiting ? [.session(c), .answer(sessionId: c.id, approve: true), .answer(sessionId: c.id, approve: false)]
-                : [.session(c)]) + [.close(sessionId: c.id)]
+            c.state == .waiting ? [.session(c), .answer(sessionId: c.id, approve: true), .answer(sessionId: c.id, approve: false)]
+                : [.session(c)]
         }
         empty.isHidden = !chips.isEmpty
         scrubber.reloadData()

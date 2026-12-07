@@ -37,7 +37,7 @@ public sealed class PillView : Border
     public Action? OnJump;
     public Action<Page>? OnPageChanged;
     public Action? OnStop, OnCompact, OnSubtitle;
-    public Action<string>? OnSession, OnCloseSession;
+    public Action<string>? OnSession;
     public Action<string, bool>? OnAnswerSession;
     public bool Expanded { get; private set; }
     public Page Page { get; private set; } = Page.Status;
@@ -81,8 +81,6 @@ public sealed class PillView : Border
     readonly WrapPanel sessionList = new() { Margin = new Thickness(4, 2, 4, 2) };
     readonly TextBlock noSessions = Text(13, Muted, FontWeights.Normal);
     List<SessionChip> chips = new();
-    string? confirming;
-    DispatcherTimer? confirmTimer;
     // Closed: a thin line along the bottom, filled with the context used
     readonly Border ctxStrip = new() { Height = 2, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom,
                                        Margin = new Thickness(16, 0, 16, 3), CornerRadius = new CornerRadius(1), Visibility = Visibility.Collapsed };
@@ -383,7 +381,6 @@ public sealed class PillView : Border
 
     public void SetSessions(List<SessionChip> list)
     {
-        if (confirming != null && !list.Exists(c => c.Id == confirming)) confirming = null;
         bool same = list.Count == chips.Count && list.Zip(chips).All(x => x.First == x.Second);
         chips = list;
         noSessions.Visibility = list.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -407,20 +404,6 @@ public sealed class PillView : Border
     UIElement SessionChipView(SessionChip c)
     {
         var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(10, 4, 4, 4) };
-        if (confirming == c.Id)
-        {
-            var q = Text(13, White, FontWeights.SemiBold);
-            q.Text = $"Close {c.Name}?";
-            q.MaxWidth = 260;
-            row.Children.Add(q);
-            var close = Button("Close", NoFill, () => { confirming = null; OnCloseSession?.Invoke(c.Id); }, 58);
-            close.Height = 22; close.Margin = new Thickness(8, 0, 0, 0);
-            var cancel = Button("Cancel", Selected, () => { confirming = null; Rebuild(); }, 62);
-            cancel.Height = 22;
-            row.Children.Add(close); row.Children.Add(cancel);
-            var box = new Border { Background = Chip, CornerRadius = new CornerRadius(8), Child = row, Margin = new Thickness(0, 0, 6, 6) };
-            return box;
-        }
         var dot = new Ellipse
         {
             Width = 8, Height = 8, Margin = new Thickness(0, 0, 7, 0), VerticalAlignment = VerticalAlignment.Center,
@@ -440,35 +423,12 @@ public sealed class PillView : Border
             yes.ToolTip = "Yes"; no.ToolTip = "No";
             row.Children.Add(yes); row.Children.Add(no);
         }
-        var x = Text(12, Muted, FontWeights.Bold);
-        x.Text = "×";
-        x.HorizontalAlignment = HorizontalAlignment.Center;
-        var xb = Clickable(x, Brushes.Transparent, Selected, () => Confirm(c.Id));
-        xb.Width = 20; xb.Height = 20; xb.Margin = new Thickness(4, 0, 0, 0);
-        xb.ToolTip = "Close this session (Claude Code quits there; /resume brings it back)";
-        row.Children.Add(xb);
+        row.Margin = new Thickness(10, 4, 10, 4);
         var chip = Clickable(row, Chip, ChipHover, () => OnSession?.Invoke(c.Id));
         chip.Margin = new Thickness(0, 0, 6, 6);
         chip.ToolTip = "Jump to " + c.Name;
         chip.Tag = (c, time);
         return chip;
-    }
-
-    /// Asks on the chip itself (Close / Cancel); cancels itself after 5 s.
-    void Confirm(string sid)
-    {
-        confirming = sid;
-        Rebuild();
-        confirmTimer?.Stop();
-        confirmTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
-        confirmTimer.Tick += (_, _) => { confirmTimer!.Stop(); if (confirming == sid) { confirming = null; Rebuild(); } };
-        confirmTimer.Start();
-    }
-
-    void Rebuild()
-    {
-        sessionList.Children.Clear();
-        foreach (var c in chips) sessionList.Children.Add(SessionChipView(c));
     }
 
     static Color Mix(Color a, Color b, double k) =>

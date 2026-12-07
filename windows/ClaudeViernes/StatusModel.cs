@@ -325,20 +325,6 @@ public sealed class StatusModel
         .ThenByDescending(x => x.Updated).Select(x => x.chip).ToList();
     }
 
-    /// Closes a session: its Claude Code quits, and its files here go. The conversation stays in its
-    /// transcript (/resume). false when its Claude Code process can't be found.
-    public bool Close(string sid)
-    {
-        var m = Meta(sid);
-        var pids = (m.Length > 3 ? m[3] : "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(x => int.TryParse(x, out var p) ? p : 0);
-        var claude = pids.FirstOrDefault(Ancestors.IsClaude);
-        if (claude != 0) try { using var p = Process.GetProcessById(claude); p.Kill(); } catch { claude = 0; }
-        foreach (var dir in new[] { Paths.Sessions, Paths.Meta, Paths.Events })
-            try { File.Delete(Path.Combine(dir, sid)); } catch { }
-        sessions.RemoveAll(s => s.Id == sid);
-        return claude != 0;
-    }
-
     // MARK: Words
 
     /// A message as one short line: no markdown marks, no line breaks.

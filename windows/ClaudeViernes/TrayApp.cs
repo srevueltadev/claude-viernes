@@ -64,7 +64,6 @@ public sealed class TrayApp
         v.OnCompact = Compact;
         v.OnSubtitle = OpenSubtitle;
         v.OnSession = sid => Host.Activate(sid);
-        v.OnCloseSession = CloseSession;
         v.OnAnswerSession = (sid, yes) => AnswerSession(sid, yes);
         v.OnPageChanged = p =>
         {
@@ -401,14 +400,6 @@ public sealed class TrayApp
         var sid = model.FocusSession?.Id;
         if (model.TurnFiles() is { } files) { TurnDiff.Open(files, Host.ProcessOf(sid)); return; }
         if (model.FileToOpen() is string f && !EditorOpener.Open(f, Host.ProcessOf(sid))) System.Media.SystemSounds.Beep.Play();
-    }
-
-    /// Closes a session (confirmed on the Sessions page). Claude Code quits there; /resume brings it back.
-    void CloseSession(string sid)
-    {
-        if (!model.Close(sid)) System.Media.SystemSounds.Beep.Play();   // its Claude Code was already gone: the entry goes anyway
-        model.Tick();
-        pill.View.SetSessions(model.SessionChips());
     }
 
     // MARK: Keyboard shortcuts

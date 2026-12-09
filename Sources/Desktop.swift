@@ -69,8 +69,10 @@ enum DesktopApp {
               let samples = j["samples"] as? [[String: Any]], let last = samples.last,
               let t = (last["t"] as? NSNumber)?.doubleValue, let u = last["u"] as? [String: Any] else { return nil }
         var a = AccountUsage(at: Date(timeIntervalSince1970: t / 1000))
-        a.fiveHour = (u["fh"] as? NSNumber)?.doubleValue
-        a.week = (u["sd"] as? NSNumber)?.doubleValue
+        // No reset times here, so a sample older than its own window is certainly out of date: drop it.
+        let age = Date().timeIntervalSince(a.at)
+        if age < 5 * 3600 { a.fiveHour = (u["fh"] as? NSNumber)?.doubleValue }
+        if age < 7 * 86400 { a.week = (u["sd"] as? NSNumber)?.doubleValue }
         a.fromDesktop = true
         return (a.fiveHour == nil && a.week == nil) ? nil : a
     }

@@ -1814,7 +1814,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTouchBarDelegate, NS
     private var knownDone = Set<String>()
     private var lastTrack = 0.0
 
-    /// Notifies when a session starts asking or finishes in an app you're not looking at, takes the
+    /// Notifies when a session finishes, or starts asking in an app you're not looking at, takes the
     /// notification away once it's answered, and warns once per 5-hour window at 90% used.
     private func trackSessions() {
         let now = CACurrentMediaTime()
@@ -1850,10 +1850,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTouchBarDelegate, NS
             let text = reply.isEmpty ? (Voice.language == "es" ? "Claude terminó." : "Claude is done.") : StatusModel.oneLine(reply, max: 700)
             Voice.say(text, force: true) { [weak self] in self?.listener.listenFreely(for: 10) }
         }
-        for sid in doneNow.subtracting(knownDone) where !lookingAt(sid) {
+        for sid in doneNow.subtracting(knownDone) {
             guard let s = model.session(sid) else { continue }
-            notifier.finished(sessionId: sid, project: model.project(sid), summary: model.turnSummary(s))
-            guard !readOut.contains(sid) else { continue }   // its answer is being read out
+            // Claude's own words, if it said anything this turn.
+            let d = model.details(sessionId: sid)
+            let said = (d?.lastTextAt).map { $0.timeIntervalSince1970 >= s.workStart - 1 } ?? false
+            notifier.finished(sessionId: sid, project: model.project(sid), summary: model.turnSummary(s),
+                              reply: said ? d?.lastText ?? "" : "")
+            // Notified always; said out loud only when you're elsewhere and its answer isn't being read out.
+            guard !lookingAt(sid), !readOut.contains(sid) else { continue }
             let files = s.workStart > 0 ? model.details(sessionId: sid)?.changes(since: Date(timeIntervalSince1970: s.workStart - 1))?.files : nil
             Voice.finished(project: model.project(sid), files: files)
         }

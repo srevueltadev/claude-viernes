@@ -73,9 +73,11 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     }
 
     /// Claude finished in a session you're not looking at.
-    func finished(sessionId sid: String, project: String, summary: String) {
+    /// Says what Claude said (the first line of its reply), with the turn's summary above it.
+    func finished(sessionId sid: String, project: String, summary: String, reply: String = "") {
+        let line = reply.components(separatedBy: .newlines).map { StatusModel.oneLine($0, max: 140) }.first { !$0.isEmpty }
         post(id: "done-\(sid)", title: project.isEmpty ? "Claude is done" : "Claude is done · \(project)",
-             body: summary, category: nil, sid: sid)
+             subtitle: line == nil ? "" : summary, body: line ?? summary, category: nil, sid: sid)
     }
 
     func note(id: String, title: String, body: String) {
@@ -87,10 +89,11 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         center?.removeDeliveredNotifications(withIdentifiers: ["wait-\(sid)"])
     }
 
-    private func post(id: String, title: String, body: String, category: String?, sid: String?) {
+    private func post(id: String, title: String, subtitle: String = "", body: String, category: String?, sid: String?) {
         guard enabled, !FocusMode.timerOn, let center else { return }
         let c = UNMutableNotificationContent()
         c.title = title
+        c.subtitle = subtitle
         c.body = body
         if let category { c.categoryIdentifier = category }
         if let sid { c.userInfo = ["sid": sid] }

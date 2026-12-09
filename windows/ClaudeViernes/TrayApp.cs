@@ -218,7 +218,7 @@ public sealed class TrayApp
 
     // MARK: Notifications and voice, per session
 
-    /// Notifies when a session starts asking or finishes in a window you're not looking at, says it out
+    /// Notifies when a session finishes, or starts asking in a window you're not looking at, says it out
     /// loud if the voice is on, and warns once per 5-hour window at 90% used.
     void TrackSessions()
     {
@@ -261,10 +261,18 @@ public sealed class TrayApp
         foreach (var sid in doneNow.Except(knownD))
         {
             var s = model.Sessions.FirstOrDefault(x => x.Id == sid);
-            if (s == null || Host.LookingAt(sid)) continue;
+            if (s == null) continue;
             var project = StatusModel.Project(sid);
-            if (Notify && !quiet && !asleep) Note(project == "" ? "Claude is done" : $"Claude is done · {project}", model.TurnSummary(s), sid);
-            if (!readOut.Contains(sid)) Voice.Finished(project, model.FilesChanged(s));
+            // Notified always, with Claude's own words (the first line of its reply) if it said anything this turn.
+            if (Notify && !quiet && !asleep)
+            {
+                var d = model.Details(sid);
+                bool said = d?.LastTextAt is DateTime at && new DateTimeOffset(at, TimeSpan.Zero).ToUnixTimeSeconds() >= s.WorkStart - 1;
+                var line = said ? d!.LastText.Split('\n').Select(l => StatusModel.OneLine(l, 140)).FirstOrDefault(l => l != "") : null;
+                Note(project == "" ? "Claude is done" : $"Claude is done · {project}", line == null ? model.TurnSummary(s) : $"{model.TurnSummary(s)}\n{line}", sid);
+            }
+            // Said out loud only when you're elsewhere and its answer isn't being read out.
+            if (!Host.LookingAt(sid) && !readOut.Contains(sid)) Voice.Finished(project, model.FilesChanged(s));
         }
         // The 5-hour limit: once per window, at 90%.
         if (model.AccountUsage() is { FiveHour: double pct, FiveReset: double reset } && pct >= 90

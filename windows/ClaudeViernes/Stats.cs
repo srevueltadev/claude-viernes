@@ -80,8 +80,10 @@ public static class Usage
             var last = samples[samples.GetArrayLength() - 1];
             var at = DateTimeOffset.FromUnixTimeMilliseconds((long)last.GetProperty("t").GetDouble()).UtcDateTime;
             var u = last.GetProperty("u");
-            double? fh = u.TryGetProperty("fh", out var a) && a.ValueKind == JsonValueKind.Number ? a.GetDouble() : null;
-            double? sd = u.TryGetProperty("sd", out var b) && b.ValueKind == JsonValueKind.Number ? b.GetDouble() : null;
+            // No reset times here, so a sample older than its own window is certainly out of date: drop it.
+            var age = DateTime.UtcNow - at;
+            double? fh = age < TimeSpan.FromHours(5) && u.TryGetProperty("fh", out var a) && a.ValueKind == JsonValueKind.Number ? a.GetDouble() : null;
+            double? sd = age < TimeSpan.FromDays(7) && u.TryGetProperty("sd", out var b) && b.ValueKind == JsonValueKind.Number ? b.GetDouble() : null;
             return fh == null && sd == null ? null : new Plan(fh, null, sd, null, at);
         }
         catch { return null; }
